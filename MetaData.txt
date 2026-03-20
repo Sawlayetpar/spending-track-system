@@ -1,0 +1,55 @@
+DATABASE METADATA: EXPENSES
+=========================================
+Database Name:  expenses
+Table Name:     spending
+Description:    Contains personal financial records imported from "Data Sheet.csv".
+Total Records:  376
+Generated Date: 2026-03-19
+
+COLUMN DEFINITIONS
+-----------------------------------------
+1. id
+   - Type: INT
+   - Constraints: PRIMARY KEY, AUTO_INCREMENT, NOT NULL
+   - Description: Unique identifier for each expense record.
+
+2. date
+   - Type: DATE
+   - Constraints: NOT NULL
+   - Description: The date the transaction occurred.
+   - Format: YYYY-MM-DD (converted from Month DD, YY).
+
+3. category
+   - Type: VARCHAR(255)
+   - Constraints: NOT NULL
+   - Description: The classification of the spending (e.g., Foods & Dinning, Bills & Utilies).
+
+4. amount
+   - Type: FLOAT
+   - Constraints: NOT NULL
+   - Description: The monetary value of the transaction.
+   - Format: Numeric decimal.
+
+5. priority_level
+   - Type: VARCHAR(50)
+   - Constraints: NOT NULL
+   - Description: Classification of the expense urgency (e.g., Want, Need).
+
+6. payment_type
+   - Type: VARCHAR(50)
+   - Constraints: NOT NULL
+   - Description: Method used for payment (e.g., Credit Card, Cash, Debit Card).
+
+7. purchase_channel
+   - Type: VARCHAR(50)
+   - Constraints: NOT NULL
+   - Description: Where the purchase was made (e.g., In-Store, Online).
+
+SOURCE INFORMATION
+-----------------------------------------
+Source File: Data Sheet.csv
+Cleaning Steps:
+- Removed empty rows from original CSV.
+- Formatted 'Date' column to ISO standard.
+- Stripped '$' and ',' from 'Amount' and converted to Float.
+- Applied STRICT non-null constraints to all fields.
